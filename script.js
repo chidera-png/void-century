@@ -1,28 +1,15 @@
-const revealBtn = document.getElementById("revealBtn");
-const status = document.getElementById("status");
-const board = document.querySelector(".board");
-const redactions = document.querySelectorAll(".redacted");
+const btn = document.getElementById('btn');
+const status = document.getElementById('status');
 
-const truths = [
-  "Nika connection",
-  "Somewhere under the sea",
-  "Classified 😶",
-  "She can read the actual history"
+const lines = [
+  'Request status: denied.',
+  'Request status: denied harder.',
+  'Request status: please stop asking.',
+  'Request status: the Gorosei said no.'
 ];
 
-let revealed = false;
-
-revealBtn.addEventListener("click", () => {
-  revealed = !revealed;
-  board.classList.toggle("revealed", revealed);
-
-  redactions.forEach((item, i) => {
-    item.textContent = revealed ? truths[i] : "██████████";
-  });
-
-  status.textContent = revealed
-    ? "Status: files unsealed. The Gorosei are typing..."
-    : "Status: heavily redacted.";
-
-  revealBtn.textContent = revealed ? "REDACT AGAIN" : "UNSEAL FILES";
+let i = 0;
+btn.addEventListener('click', () => {
+  i = (i + 1) % lines.length;
+  status.textContent = lines[i];
 });
